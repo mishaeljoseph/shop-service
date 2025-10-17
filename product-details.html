@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Grocery Store</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Additional styles for product details page */
+        .product-detail-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        
+        .product-detail {
+            background-color: #87CEEB;
+            padding: 40px;
+            border-radius: 10px;
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+        
+        .product-image-large {
+            width: 400px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #fff;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        
+        .product-info {
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .product-info h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        
+        .product-price {
+            color: #D32F2F;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .product-description {
+            color: #666;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .product-actions button {
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+        }
+        
+        .buy-now-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .buy-now-btn:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        .add-to-cart-btn {
+            background-color: #FF9800;
+            color: white;
+        }
+        
+        .add-to-cart-btn:hover {
+            background-color: #f57c00;
+            transform: translateY(-2px);
+        }
+        
+        .back-button {
+            background-color: #666;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 20px;
+            transition: background-color 0.3s;
+        }
+        
+        .back-button:hover {
+            background-color: #555;
+        }
+        
+        @media (max-width: 768px) {
+            .product-detail {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .product-image-large {
+                width: 300px;
+                height: 300px;
+                margin: 0 auto;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo"></div>
+        <nav class="top-nav">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="my-account.html">My Account</a>
+            <a href="cart.html" id="cart-btn">Cart (0)</a>
+        </nav>
+        <div class="search-bar">
+            <input type="text" placeholder="Search products, brands and more">
+            <button>Search</button>
+        </div>
+    </header>
+
+    <div class="product-detail-container">
+        <a href="index.html" class="back-button">← Back to Store</a>
+        
+        <div class="product-detail">
+            <img id="productImage" class="product-image-large" src="" alt="">
+            
+            <div class="product-info">
+                <h1 id="productTitle">Product Name</h1>
+                <p id="productPrice" class="product-price">$0.00</p>
+                <p id="productDescription" class="product-description">Product description will appear here.</p>
+                
+                <div class="product-actions">
+                    <button id="buyNowBtn" class="buy-now-btn">Buy Now</button>
+                    <button id="addToCartBtn" class="add-to-cart-btn">Add to Cart</button>
+                </div>
+                
+                <div class="product-features">
+                    <h3>Product Features:</h3>
+                    <ul id="productFeatures">
+                        <li>Fresh and high quality</li>
+                        <li>Locally sourced</li>
+                        <li>Rich in nutrients</li>
+                        <li>Perfect for healthy meals</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2024 Flipkart Clone. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Get product data from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const productImage = urlParams.get('image');
+        const productName = urlParams.get('name');
+        const productPrice = urlParams.get('price');
+        const productDesc = urlParams.get('description');
+
+        // Update page content
+        if (productImage && productName && productPrice && productDesc) {
+            document.getElementById('productImage').src = productImage;
+            document.getElementById('productImage').alt = productName;
+            document.getElementById('productTitle').textContent = productName;
+            document.getElementById('productPrice').textContent = productPrice;
+            document.getElementById('productDescription').textContent = productDesc;
+            document.title = `${productName} - Product Details`;
+        }
+
+        // Button event listeners
+        document.getElementById('buyNowBtn').addEventListener('click', function() {
+            alert(`Purchasing ${productName || 'this item'} for ${productPrice || 'the listed price'}`);
+        });
+
+        document.getElementById('addToCartBtn').addEventListener('click', function() {
+            alert(`${productName || 'Item'} added to cart!`);
+            // Update cart counter (you can sync this with localStorage later)
+            const cartBtn = document.getElementById('cart-btn');
+            let currentCount = parseInt(cartBtn.textContent.match(/\d+/)[0]) || 0;
+            cartBtn.textContent = `Cart (${currentCount + 1})`;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Store Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">Wardconnect</div>
+        <nav class="top-nav">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="my-account.html">My Account</a>
+            <a href="cart.html" id="cart-btn">Cart (0)</a>
+        </nav>
+        <div class="search-bar">
+            <input type="text" placeholder="Search products, brands and more">
+            <button>Search</button>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <aside class="sidebar">
+            <h2>Categories</h2>
+            <ul class="category-list">
+                <li><a href="fruits.html">Fruits</a></li>
+                <li><a href="vegetables.html">Vegetables</a></li>
+                <li><a href="dairy.html">Dairy</a></li>
+                <li><a href="bakery.html">Bakery</a></li>
+                <li><a href="nuts.html">Nuts & Seeds</a></li>
+                <li><a href="beverages.html">Beverages</a></li>
+            </ul>
+
+            <div class="daily-deals">
+                <h3>Deal of the Day</h3>
+                <p>Coffee Beans</p>
+                <div id="countdown">3 Days 00:00:00</div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <section class="hero-banner">
+                <h1>Grocery Store</h1>
+                <p>Fresh groceries delivered at Your Doorstep</p>
+            </section>
+
+            <section class="product-grid">
+                <h2>Featured Products</h2>
+                
+                <div class="product-card">
+                    <img src="pappadam.jpg" alt="Pappadam" onclick="goToProductPage('pappadam.jpg', 'Pappadam', '₹95', 'Crispy and delicious traditional Indian pappadam. Perfect as a side dish or snack with meals.')">
+                    <h3>Pappadam</h3>
+                    <p class="price">₹95</p>
+                    <button class="add-to-cart-btn" data-product="Pappadam">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="achappam.jpg" alt="Achappam" onclick="goToProductPage('achappam.jpg', 'Achappam', '₹128', 'Traditional Kerala sweet snack, crispy and flower-shaped. Perfect for festivals and special occasions.')">
+                    <h3>Achappam</h3>
+                    <p class="price">₹128</p>
+                    <button class="add-to-cart-btn" data-product="Achappam">Add to Cart</button>
+                </div>
+              
+       
+                
+                <div class="product-card">
+                    <img src="kozhalappam.jpg" alt="Kozhalappam" onclick="goToProductPage('kozhalappam.jpg', 'Kozhalappam', '₹112', 'Traditional Kerala steamed rice cake. Soft, fluffy and perfect with curry or tea.')">
+                    <h3>Kozhalappam</h3>
+                    <p class="price">₹112</p>
+                    <button class="add-to-cart-btn" data-product="Kozhalappam">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="mixture.jpg" alt="Mixture" onclick="goToProductPage('mixture.jpg', 'Mixture', '₹89', 'Crunchy South Indian snack mix with peanuts, sev, and spices. Perfect tea-time companion.')">
+                    <h3>Mixture</h3>
+                    <p class="price">₹89</p>
+                    <button class="add-to-cart-btn" data-product="Mixture">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="njurukk.jpg" alt="Njurukk" onclick="goToProductPage('njurukk.jpg', 'Njurukk', '₹143', 'Traditional Kerala banana chips. Crispy, golden and naturally sweet. Made from fresh bananas.')">
+                    <h3>Njurukk</h3>
+                    <p class="price">₹143</p>
+                    <button class="add-to-cart-btn" data-product="Njurukk">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="parippuvada.jpg" alt="Parippuvada" onclick="goToProductPage('parippuvada.jpg', 'Parippuvada', '₹97', 'Crispy lentil fritters, a popular South Indian snack. Perfect with chutney or sambar.')">
+                    <h3>Parippuvada</h3>
+                    <p class="price">₹97</p>
+                    <button class="add-to-cart-btn" data-product="Parippuvada">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="laddu.jpg" alt="Laddu" onclick="goToProductPage('laddu.jpg', 'Laddu', '₹135', 'Sweet and delicious traditional Indian laddu. Made with premium ingredients, perfect for celebrations.')">
+                    <h3>Laddu</h3>
+                    <p class="price">₹135</p>
+                    <button class="add-to-cart-btn" data-product="Laddu">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="pakoda.jpg" alt="Pakoda" onclick="goToProductPage('pakoda.jpg', 'Pakoda', '₹104', 'Crispy vegetable fritters, a popular Indian snack. Perfect with tea and chutney on rainy days.')">
+                    <h3>Pakoda</h3>
+                    <p class="price">₹104</p>
+                    <button class="add-to-cart-btn" data-product="Pakoda">Add to Cart</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy;  All Rights Reserved.</p>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
